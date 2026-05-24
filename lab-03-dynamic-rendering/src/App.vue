@@ -1,34 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const isLoading = ref(false)
-const hasError = ref(false)
-const items = ref<string[]>([])
+const isPanelVisible = ref(false);
 </script>
 
 <template>
-  <button @click="() => isLoading = !isLoading">Toggle loading</button>
-  <button @click="() => hasError = !hasError">Toggle error</button>
-  <button @click="() => items = []">Clear items</button>
-  <button @click="() => items = ['Item 1', 'Item 2', 'Item 3']">Add sample items</button>
+<button @click="isPanelVisible = !isPanelVisible">Показати/Сховати панель</button>
+<div v-if="isPanelVisible">
+  <p>Panel v-if</p>
+</div>
+<div v-show="isPanelVisible">
+  <p>Panel v-show</p>
+</div>
 
-  <div v-if="isLoading">
-    Завантаження...
-  </div>
-  <div v-else-if="hasError">
-    Помилка завантаження
-  </div>
-  <div v-else-if="items.length === 0">
-    Немає даних
-  </div>
-  <div v-else>
-    <p>Дані:</p>
-    <ul>
-      <li v-for="(item, index) in items" :key="index">
-        {{ item }}
-      </li>
-    </ul>
-  </div>
+
 </template>
 
 <style scoped></style>
