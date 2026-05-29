@@ -1,10 +1,17 @@
 <script setup lang="ts">
-
+const props = defineProps<{
+  item: {
+    id: number;
+    title: string;
+    status: boolean;
+  };
+}>()
 </script>
 
 <template>
   <div class="item-row">
-    <p>Item</p>
+    <p>{{ props.item.title }}</p>
+    <p>Status: {{ props.item.status ? 'Done' : 'Pending' }}</p>
   </div>
 </template>
 
