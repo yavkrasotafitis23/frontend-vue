@@ -32,12 +32,23 @@ function addItem(newItem: Omit<Task, 'id'>) {
   items.value.push({ id, ...newItem });
 }
 
+function deleteItem(id: number) {
+  items.value = items.value.filter(item => item.id !== id);
+}
+
+function toggleItem(id: number) {
+  const item = items.value.find(item => item.id === id);
+  if (item) {
+    item.status = !item.status;
+  }
+}
+
 </script>
 
 <template>
   <div class="app">
     <ItemForm @add-item="addItem" />
-    <ItemList :items="items" />
+    <ItemList :items="items" @delete-item="deleteItem" @toggle-item="toggleItem" />
   </div>
 </template>
 
