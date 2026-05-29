@@ -27,11 +27,16 @@ const items = ref<Task[]>([
   }
 ])
 
+function addItem(newItem: Omit<Task, 'id'>) {
+  const id = items.value.length > 0 ? items.value[items.value.length - 1]!.id + 1 : 1;
+  items.value.push({ id, ...newItem });
+}
+
 </script>
 
 <template>
   <div class="app">
-    <ItemForm />
+    <ItemForm @add-item="addItem" />
     <ItemList :items="items" />
   </div>
 </template>
