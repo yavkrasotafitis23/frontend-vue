@@ -7,7 +7,7 @@ const store = useTaskStore();
 <template>
 <div class="item-list">
     <h2>Список елементів</h2>
-    <ItemRow v-for="item in store.tasks" :key="item.id" :item="item" />
+    <ItemRow v-for="item in store.tasks" :key="item.id" :item="item" @delete="store.removeTask" @toggle="store.toggleTask"/>
 </div>
 </template>
 
