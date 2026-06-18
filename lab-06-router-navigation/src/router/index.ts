@@ -6,6 +6,7 @@ import ProductDetailsView from "../views/ProductDetailsView.vue";
 import ProfileView from "../views/ProfileView.vue";
 import ProfileInfoView from "../views/ProfileInfoView.vue";
 import ProfileSettingView from "../views/ProfileSettingView.vue";
+import ErrorView from "../views/ErrorView.vue";
 
 export const router = createRouter({
     history: createWebHistory(),
@@ -46,6 +47,10 @@ export const router = createRouter({
                     component: ProfileSettingView
                 }
             ]
+        },
+        {
+            path: "/:pathMatch(.*)*",
+            component: ErrorView
         }
     ]
 })
