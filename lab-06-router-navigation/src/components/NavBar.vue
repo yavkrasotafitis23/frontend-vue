@@ -15,6 +15,9 @@
         <RouterLink :to="{name: 'about'}" class="navbar__link" exact-active-class="navbar__link--active">
           About
         </RouterLink>
+        <RouterLink :to="{name: 'profile'}" class="navbar__link" exact-active-class="navbar__link--active">
+          Profile
+        </RouterLink>
       </nav>
     </div>
   </header>
