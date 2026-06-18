@@ -1,12 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import axios from 'axios';
+import { onMounted, ref } from 'vue';
 
-const API = 'https://jsonplaceholder.typicode.com'
+const API = 'https://jsonplaceholder.typicode.com';
 
 const items = ref([]);
 const isLoading = ref(true);
 const error = ref<string | null>(null);
 
+async function loadItems() {
+  isLoading.value = true;
+  error.value = null;
+ 
+  try {
+    const url = `${API}/posts`;
+    const { data } = await axios.get(url);
+     items.value = data;
+  } catch (err) {
+    if (err instanceof Error) error.value = err.message;
+  } finally {
+    isLoading.value = false;
+  }
+}
+
+onMounted(loadItems);
 </script>
 
 <template>
