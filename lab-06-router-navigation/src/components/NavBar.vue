@@ -6,13 +6,13 @@
     <header class="navbar">
     <div class="navbar__inner">
       <nav class="navbar__links">
-        <RouterLink to="/" class="navbar__link" exact-active-class="navbar__link--active">
+        <RouterLink :to="{name: 'home'}" class="navbar__link" exact-active-class="navbar__link--active">
           Home
         </RouterLink>
-        <RouterLink to="/catalog" class="navbar__link" exact-active-class="navbar__link--active">
+        <RouterLink :to="{name: 'catalog'}" class="navbar__link" exact-active-class="navbar__link--active">
           Catalog
         </RouterLink>
-        <RouterLink to="/about" class="navbar__link" exact-active-class="navbar__link--active">
+        <RouterLink :to="{name: 'about'}" class="navbar__link" exact-active-class="navbar__link--active">
           About
         </RouterLink>
       </nav>
