@@ -8,11 +8,71 @@ const form = reactive({
   confirmPassword: '',
   age: null,
   agree: false,
-})
+});
+
+const errors = reactive({
+  name: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+  age: '',
+  agree: '',
+});
+
+function validate() {
+  errors.name = !form.name ? "Введіть ім'я" : '';
+ 
+  if (!form.email) {
+    errors.email = 'Введіть email';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    errors.email = 'Некоректний формат email';
+  } else {
+    errors.email = '';
+  }
+ 
+  if (!form.password) {
+    errors.password = 'Введіть пароль';
+  } else if (form.password.length < 8) {
+    errors.password = 'Пароль має містити щонайменше 8 символів';
+  } else {
+    errors.password = '';
+  }
+ 
+  if (!form.confirmPassword) {
+    errors.confirmPassword = 'Підтвердіть пароль';
+  } else if (form.confirmPassword !== form.password) {
+    errors.confirmPassword = 'Паролі не співпадають';
+  } else {
+    errors.confirmPassword = '';
+  }
+ 
+  if (form.age === null || form.age === '') {
+    errors.age = 'Вкажіть вік';
+  } else if (Number.isNaN(form.age)) {
+    errors.age = 'Введіть число';
+  } else if (form.age < 6 || form.age > 100) {
+    errors.age = 'Значення має бути від 6 до 100';
+  } else {
+    errors.age = '';
+  }
+ 
+  errors.agree = !form.agree ? 'Потрібно погодитися з умовами' : '';
+ 
+  return Object.values(errors).every((message) => message === '');
+}
+
+function handleSubmit() { 
+  const isValid = validate();
+  if (!isValid) {
+    return;
+  }
+ 
+  console.log(form);
+}
 </script>
 
 <template>
-  <form class="form-card" @submit.prevent="() => console.log(form)">
+  <form class="form-card" @submit.prevent="handleSubmit">
     <h1 class="form-title">Реєстрація</h1>
 
     <div class="field">
@@ -24,6 +84,7 @@ const form = reactive({
         placeholder="Ваше ім'я"
         autocomplete="name"
       />
+      <span v-if="errors.name" class="error-text">{{ errors.name }}</span>
     </div>
  
     <div class="field">
@@ -35,6 +96,7 @@ const form = reactive({
         placeholder="name@example.com"
         autocomplete="email"
       />
+      <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
     </div>
  
     <div class="field">
@@ -43,9 +105,10 @@ const form = reactive({
         id="password"
         v-model="form.password"
         type="password"
-        placeholder="Мінімум 6 символів"
+        placeholder="Пароль"
         autocomplete="new-password"
       />
+      <span v-if="errors.password" class="error-text">{{ errors.password }}</span>
     </div>
  
     <div class="field">
@@ -57,6 +120,7 @@ const form = reactive({
         placeholder="Повторіть пароль"
         autocomplete="new-password"
       />
+      <span v-if="errors.confirmPassword" class="error-text">{{ errors.confirmPassword }}</span>
     </div>
  
     <div class="field">
@@ -67,6 +131,7 @@ const form = reactive({
         type="number"
         placeholder="Вік"
       />
+      <span v-if="errors.age" class="error-text">{{ errors.age }}</span>
     </div>
  
     <div class="field field--checkbox">
@@ -74,6 +139,7 @@ const form = reactive({
         <input id="agree" v-model="form.agree" type="checkbox" />
         <span>Я погоджуюсь з умовами використання</span>
       </label>
+      <span v-if="errors.agree" class="error-text">{{ errors.agree }}</span>
     </div>
  
     <button type="submit" class="submit-btn">
