@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive } from 'vue';
+import { reactive, ref, useTemplateRef, watch } from 'vue';
 
 const form = reactive({
   name: '',
@@ -18,6 +18,10 @@ const errors = reactive({
   age: '',
   agree: '',
 });
+
+const isSubmitting = ref(false);
+
+const dialogRef = useTemplateRef('dialog');
 
 function validate() {
   errors.name = !form.name ? "Введіть ім'я" : '';
@@ -62,13 +66,29 @@ function validate() {
 }
 
 function handleSubmit() { 
+  isSubmitting.value = false;
   const isValid = validate();
   if (!isValid) {
     return;
   }
- 
-  console.log(form);
+  isSubmitting.value = true;
+  setTimeout(() => {
+    isSubmitting.value = false;
+    dialogRef.value?.showModal();
+    resetForm();
+  }, 1500)
 }
+
+function resetForm() {
+  form.name = ''
+  form.email = ''
+  form.password = ''
+  form.confirmPassword = ''
+  form.age = null
+  form.agree = false
+}
+
+watch(form, () => validate());
 </script>
 
 <template>
@@ -142,15 +162,19 @@ function handleSubmit() {
       <span v-if="errors.agree" class="error-text">{{ errors.agree }}</span>
     </div>
  
-    <button type="submit" class="submit-btn">
-      Зареєструватися
+    <button type="submit" class="submit-btn" :disabled="isSubmitting">
+      {{ isSubmitting ? 'Відправлення...' : 'Зареєструватися' }}
     </button>
   </form>
+  <dialog ref="dialog">
+    <h3>Success sending</h3>
+    <button @click="dialogRef?.close">close</button>
+  </dialog>
 </template>
 
 <style scoped>
 .form-card {
-  margin: 0 auto;
+  margin: auto auto;
   width: 100%;
   max-width: 420px;
   border-radius: 16px;
