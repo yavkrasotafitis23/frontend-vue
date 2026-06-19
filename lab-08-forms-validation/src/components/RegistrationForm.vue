@@ -104,7 +104,9 @@ watch(form, () => validate());
         placeholder="Ваше ім'я"
         autocomplete="name"
       />
-      <span v-if="errors.name" class="error-text">{{ errors.name }}</span>
+      <Transition name="error">
+        <span v-if="errors.name" class="error-text">{{ errors.name }}</span>
+      </Transition>
     </div>
  
     <div class="field">
@@ -116,7 +118,9 @@ watch(form, () => validate());
         placeholder="name@example.com"
         autocomplete="email"
       />
-      <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
+      <Transition name="error">
+        <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
+      </Transition>
     </div>
  
     <div class="field">
@@ -128,7 +132,9 @@ watch(form, () => validate());
         placeholder="Пароль"
         autocomplete="new-password"
       />
-      <span v-if="errors.password" class="error-text">{{ errors.password }}</span>
+      <Transition name="error">
+        <span v-if="errors.password" class="error-text">{{ errors.password }}</span>
+      </Transition>
     </div>
  
     <div class="field">
@@ -140,7 +146,9 @@ watch(form, () => validate());
         placeholder="Повторіть пароль"
         autocomplete="new-password"
       />
-      <span v-if="errors.confirmPassword" class="error-text">{{ errors.confirmPassword }}</span>
+      <Transition name="error">
+        <span v-if="errors.confirmPassword" class="error-text">{{ errors.confirmPassword }}</span>
+      </Transition>
     </div>
  
     <div class="field">
@@ -151,7 +159,9 @@ watch(form, () => validate());
         type="number"
         placeholder="Вік"
       />
-      <span v-if="errors.age" class="error-text">{{ errors.age }}</span>
+      <Transition name="error">
+        <span v-if="errors.age" class="error-text">{{ errors.age }}</span>
+      </Transition>
     </div>
  
     <div class="field field--checkbox">
@@ -159,7 +169,9 @@ watch(form, () => validate());
         <input id="agree" v-model="form.agree" type="checkbox" />
         <span>Я погоджуюсь з умовами використання</span>
       </label>
-      <span v-if="errors.agree" class="error-text">{{ errors.agree }}</span>
+      <Transition name="error">
+        <span v-if="errors.agree" class="error-text">{{ errors.agree }}</span>
+      </Transition>
     </div>
  
     <button type="submit" class="submit-btn" :disabled="isSubmitting">
@@ -168,7 +180,7 @@ watch(form, () => validate());
   </form>
   <dialog ref="dialog">
     <h3>Success sending</h3>
-    <button @click="dialogRef?.close">close</button>
+    <button @click="() => dialogRef?.close()">close</button>
   </dialog>
 </template>
 
@@ -211,4 +223,23 @@ input {
   outline: none;
 }
 
+.error-enter-active,
+.error-leave-active {
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+ 
+.error-enter-from,
+.error-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+  max-height: 0;
+}
+ 
+.error-enter-to,
+.error-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 2rem;
+}
 </style>
