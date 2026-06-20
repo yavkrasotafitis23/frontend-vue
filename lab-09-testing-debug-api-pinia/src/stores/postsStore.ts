@@ -1,22 +1,25 @@
-import { defineStore } from "pinia"
+import { defineStore } from "pinia";
 
-const API = 'https://jsonplaceholder.typicode.com';
+const API = "https://jsonplaceholder.typicode.com";
 
-export const usePostsStore = defineStore('posts', {
+export const usePostsStore = defineStore("posts", {
   state: () => ({
     items: [] as any,
     isLoading: true,
-    error: '',
+    error: "",
     page: 1,
     limit: 10,
-    query: '',
+    query: "",
+    _abortController: null as AbortController | null,
   }),
 
   getters: {
     filteredItems(state) {
       if (!state.query) return state.items;
       const q = state.query.toLowerCase();
-      return state.items.filter((post: any) => post.title.toLowerCase().includes(q));
+      return state.items.filter((post: any) =>
+        post.title.toLowerCase().includes(q),
+      );
     },
 
     hasItems(state) {
@@ -29,30 +32,35 @@ export const usePostsStore = defineStore('posts', {
 
     hasPrevPage(state) {
       return state.page > 1;
-    }
+    },
   },
 
   actions: {
     async fetchItems() {
+      this._abortController?.abort();
+      const controller = new AbortController();
+      this._abortController = controller;
       this.isLoading = true;
-      this.error = '';
+      this.error = "";
 
       try {
         const params = new URLSearchParams({
           _page: String(this.page),
           _limit: String(this.limit),
         });
-        
-        const res = await fetch(`${API}/posts?${params.toString()}`);
+
+        const res = await fetch(`${API}/posts?${params.toString()}`, {
+          signal: controller.signal,
+        });
 
         if (!res.ok) {
           throw new Error(`Error ${res.status}`);
         }
 
         const data = await res.json();
-
+        if (controller.signal.aborted) return;
         this.items = data;
-        this.error = '';
+        this.error = "";
       } catch (e) {
         if (e instanceof Error) this.error = e.message;
       } finally {
