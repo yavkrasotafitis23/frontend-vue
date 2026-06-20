@@ -112,4 +112,68 @@ describe("Posts", () => {
 
     expect(wrapper.findComponent({ name: "PostList" }).exists()).toBe(false);
   });
+
+  it("should call setQuery with the typed value", async () => {
+    const { wrapper, store } = mountWithStore();
+
+    const input = wrapper.find("input");
+    await input.setValue("vue");
+
+    expect(store.setQuery).toHaveBeenCalledWith("vue");
+  });
+
+  it("should call nextPage on the store", async () => {
+    const { wrapper, store } = mountWithStore({
+      page: 1,
+      items: [{ id: 1, title: "test", body: "...", userId: 1 }],
+    });
+
+    const buttons = wrapper.findAll("button");
+    const nextButton = buttons.find((b) => b.text().includes("Наступна"));
+
+    await nextButton?.trigger("click");
+
+    expect(store.nextPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("should not call nextPage when the button is disabled on the last page", async () => {
+    const { wrapper, store } = mountWithStore({
+      page: 10,
+      items: [{ id: 1, title: "test", body: "...", userId: 1 }],
+    });
+
+    const buttons = wrapper.findAll("button");
+    const nextButton = buttons.find((b) => b.text().includes("Наступна"));
+
+    await nextButton?.trigger("click");
+
+    expect(store.nextPage).not.toHaveBeenCalled();
+  });
+
+  it("should call prevPage on the store", async () => {
+    const { wrapper, store } = mountWithStore({
+      page: 2,
+      items: [{ id: 1, title: "test", body: "...", userId: 1 }],
+    });
+
+    const buttons = wrapper.findAll("button");
+    const prevButton = buttons.find((b) => b.text().includes("Попередня"));
+
+    await prevButton?.trigger("click");
+
+    expect(store.prevPage).toHaveBeenCalledTimes(1);
+  });
+  it("should not call prevPage when the button is disabled on the first page", async () => {
+    const { wrapper, store } = mountWithStore({
+      page: 1,
+      items: [{ id: 1, title: "test", body: "...", userId: 1 }],
+    });
+
+    const buttons = wrapper.findAll("button");
+    const prevButton = buttons.find((b) => b.text().includes("Попередня"));
+
+    await prevButton?.trigger("click");
+
+    expect(store.prevPage).not.toHaveBeenCalled();
+  });
 });
