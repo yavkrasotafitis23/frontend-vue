@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import axios from 'axios';
-import { onMounted, ref, watchEffect } from 'vue';
+import { ref, watchEffect } from 'vue';
 import PostList from './PostList.vue';
 import { usePostsStore } from '../stores/postsStore.ts';
 
@@ -10,12 +9,6 @@ const query = ref("");
 watchEffect(()=>{
   store.setQuery(query.value);
 })
-
-
-onMounted(() => {
-  store.fetchItems();
-});
-
 </script>
 
 <template>
