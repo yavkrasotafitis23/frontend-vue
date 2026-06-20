@@ -4,7 +4,7 @@ const API = 'https://jsonplaceholder.typicode.com';
 
 export const usePostsStore = defineStore('posts', {
   state: () => ({
-    items: [],
+    items: [] as any,
     isLoading: true,
     error: '',
     page: 1,
